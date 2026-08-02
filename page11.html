@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Scratch The 19 Wishes</title>
+
+    <link rel="stylesheet"
+          href="css/page11.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Background -->
+
+    <div class="sky"></div>
+
+    <div class="stars" id="stars"></div>
+
+    <div class="shootingStars" id="shootingStars"></div>
+
+    <div class="aurora"></div>
+
+    <!-- Header -->
+
+    <header>
+
+        <h1>
+
+            ✨ Scratch To Reveal Your 19 Birthday Wishes ✨
+
+        </h1>
+
+        <p id="subtitle">
+
+            Every scratch hides a little piece of love made especially for you.
+
+        </p>
+
+    </header>
+
+    <!-- Progress -->
+
+    <section class="progressCard">
+
+        <div class="progressTitle">
+
+            Wishes Revealed
+
+        </div>
+
+        <div class="progressBar">
+
+            <div id="progressFill"></div>
+
+        </div>
+
+        <h2 id="progressText">
+
+            0 / 19
+
+        </h2>
+
+    </section>
+
+    <!-- Scratch Cards -->
+
+    <section id="cardsContainer">
+
+    </section>
+
+    <!-- Popup -->
+
+    <div id="wishPopup" class="hidden">
+
+        <div class="popupCard">
+
+            <h2>
+
+                💜 Birthday Wish
+
+            </h2>
+
+            <p id="popupWish">
+
+            </p>
+
+            <button id="closePopup">
+
+                Continue
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Final Celebration -->
+
+    <div id="finalScreen" class="hidden">
+
+        <canvas id="fireworks"></canvas>
+
+        <div class="finalCard">
+
+            <h1>
+
+                🎉 Happy Birthday Ashwin 🎉
+
+            </h1>
+
+            <p>
+
+                You scratched every single wish...
+
+                <br><br>
+
+                May every one of them come true.
+
+                💜
+
+            </p>
+
+            <button id="nextPage">
+
+                Continue →
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Audio -->
+
+    <audio id="scratchSound">
+
+        <source src="audio/scratch.mp3"
+                type="audio/mpeg">
+
+    </audio>
+
+    <audio id="popSound">
+
+        <source src="audio/pop.mp3"
+                type="audio/mpeg">
+
+    </audio>
+
+    <script src="js/page11.js"></script>
+
+</body>
+
+</html>

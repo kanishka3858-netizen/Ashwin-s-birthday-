@@ -1,0 +1,760 @@
+/*==================================================
+                    RESET
+==================================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    overflow-y:auto;
+
+     padding-bottom:120px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    radial-gradient(circle at top,
+    #5D3A92 0%,
+    #2D1A4D 45%,
+    #12081F 100%);
+
+    color:white;
+
+    position:relative;
+
+}
+
+/*==================================================
+                BACKGROUND LAYERS
+==================================================*/
+
+#stars,
+#mist,
+#particles{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+}
+
+/* Stars */
+
+#stars{
+
+    background-image:
+
+    radial-gradient(circle,#ffffff 1.2px,transparent 1.5px);
+
+    background-size:70px 70px;
+
+    opacity:.35;
+
+    animation:twinkle 6s ease-in-out infinite;
+
+}
+
+@keyframes twinkle{
+
+    0%,100%{
+
+        opacity:.35;
+
+    }
+
+    50%{
+
+        opacity:.8;
+
+    }
+
+}
+
+/* Mist */
+
+#mist{
+
+    background:
+
+    radial-gradient(circle,
+    rgba(186,140,255,.22),
+    transparent 70%);
+
+    filter:blur(80px);
+
+    animation:mistMove 18s ease-in-out infinite alternate;
+
+}
+
+@keyframes mistMove{
+
+from{
+
+transform:translate(-120px,-60px);
+
+}
+
+to{
+
+transform:translate(120px,80px);
+
+}
+
+}
+
+/*==================================================
+                MAIN CONTAINER
+==================================================*/
+
+.container{
+
+    width:min(900px,90%);
+
+    text-align:center;
+
+    position:relative;
+
+    z-index:10;
+
+}
+
+.topText{
+
+    letter-spacing:10px;
+
+    color:#DABEFF;
+
+    font-size:14px;
+
+    margin-bottom:20px;
+
+    opacity:.75;
+
+}
+
+h1{
+
+    font-size:72px;
+
+    font-weight:700;
+
+    line-height:1.1;
+
+    color:white;
+
+    text-shadow:
+
+    0 0 30px rgba(220,180,255,.25);
+
+}
+
+.subtitle{
+
+    margin-top:28px;
+
+    font-size:20px;
+
+    color:#E8D9FF;
+
+    line-height:1.9;
+
+    font-weight:300;
+
+}
+/*==================================================
+                CRYSTAL AREA
+==================================================*/
+
+#crystalArea{
+
+    margin-top:80px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+#touchText{
+
+    margin-top:28px;
+
+    color:#E9D8FF;
+
+    opacity:.8;
+
+    font-size:18px;
+
+    letter-spacing:2px;
+
+    animation:pulseText 2s infinite;
+
+}
+
+@keyframes pulseText{
+
+0%,100%{
+
+opacity:.4;
+
+}
+
+50%{
+
+opacity:1;
+
+}
+
+}
+
+#crystal{
+
+    width:180px;
+
+    height:180px;
+
+    position:relative;
+
+    cursor:pointer;
+
+    animation:
+
+    floatCrystal 5s ease-in-out infinite;
+
+}
+
+@keyframes floatCrystal{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-18px);
+
+}
+
+}
+
+/* Crystal */
+
+.core{
+
+    position:absolute;
+
+    inset:35px;
+
+    background:
+
+    linear-gradient(
+    135deg,
+
+    #FFF7FF,
+
+    #E7C8FF,
+
+    #C78FFF,
+
+    #9F63FF
+
+    );
+
+    transform:rotate(45deg);
+
+    border-radius:30%;
+
+    box-shadow:
+
+    0 0 35px rgba(200,140,255,.7),
+
+    0 0 80px rgba(180,120,255,.55),
+
+    0 0 120px rgba(180,120,255,.25);
+
+    animation:
+
+    breathe 3s ease-in-out infinite;
+
+}
+
+@keyframes breathe{
+
+0%,100%{
+
+transform:rotate(45deg) scale(1);
+
+}
+
+50%{
+
+transform:rotate(45deg) scale(1.08);
+
+}
+
+}
+
+/* Hover */
+
+#crystal:hover .core{
+
+    box-shadow:
+
+    0 0 60px rgba(235,200,255,.95),
+
+    0 0 140px rgba(190,140,255,.7);
+
+}
+
+#crystal:hover{
+
+    transform:scale(1.05);
+
+}
+/*==================================================
+                ORBIT RINGS
+==================================================*/
+
+.ring{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    border:1.8px solid rgba(255,255,255,.18);
+
+    border-radius:50%;
+
+    transform:translate(-50%,-50%);
+
+}
+
+.r1{
+
+    width:180px;
+    height:180px;
+
+    animation:orbit1 12s linear infinite;
+
+}
+
+.r2{
+
+    width:220px;
+    height:220px;
+
+    animation:orbit2 18s linear infinite;
+
+}
+
+.r3{
+
+    width:260px;
+    height:260px;
+
+    animation:orbit3 24s linear infinite;
+
+}
+
+.r4{
+
+    width:300px;
+    height:300px;
+
+    animation:orbit4 30s linear infinite;
+
+}
+
+@keyframes orbit1{
+
+from{
+
+transform:
+translate(-50%,-50%)
+rotate(0deg);
+
+}
+
+to{
+
+transform:
+translate(-50%,-50%)
+rotate(360deg);
+
+}
+
+}
+
+@keyframes orbit2{
+
+from{
+
+transform:
+translate(-50%,-50%)
+rotate(360deg);
+
+}
+
+to{
+
+transform:
+translate(-50%,-50%)
+rotate(0deg);
+
+}
+
+}
+
+@keyframes orbit3{
+
+from{
+
+transform:
+translate(-50%,-50%)
+rotate(0deg);
+
+}
+
+to{
+
+transform:
+translate(-50%,-50%)
+rotate(-360deg);
+
+}
+
+}
+
+@keyframes orbit4{
+
+from{
+
+transform:
+translate(-50%,-50%)
+rotate(-360deg);
+
+}
+
+to{
+
+transform:
+translate(-50%,-50%)
+rotate(0deg);
+
+}
+
+}
+
+/*==================================================
+            LIGHT PARTICLES
+==================================================*/
+
+.ring::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:10px;
+    height:10px;
+
+    border-radius:50%;
+
+    background:#F7EAFF;
+
+    box-shadow:
+
+    0 0 12px #F5D8FF,
+    0 0 24px #D99CFF;
+
+    top:-5px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+}
+
+.r2::after{
+
+    width:8px;
+    height:8px;
+
+}
+
+.r3::after{
+
+    width:7px;
+    height:7px;
+
+}
+
+.r4::after{
+
+    width:6px;
+    height:6px;
+
+}
+
+/*==================================================
+            LIGHT BEAM
+==================================================*/
+
+#crystal::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:420px;
+    height:420px;
+
+    left:50%;
+    top:50%;
+
+    transform:
+    translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(
+
+    circle,
+
+    rgba(215,175,255,.22),
+
+    rgba(170,120,255,.08),
+
+    transparent 70%
+
+    );
+
+    animation:
+
+    beam 5s ease-in-out infinite;
+
+    z-index:-1;
+
+}
+
+@keyframes beam{
+
+0%,100%{
+
+transform:
+translate(-50%,-50%)
+scale(.9);
+
+opacity:.5;
+
+}
+
+50%{
+
+transform:
+translate(-50%,-50%)
+scale(1.2);
+
+opacity:1;
+
+}
+
+}
+/*==================================================
+                WISH CARD
+==================================================*/
+
+#wishCard{
+
+    width:min(650px,92%);
+
+    margin:70px auto 0;
+
+    padding:45px;
+
+    border-radius:28px;
+
+    background:
+
+    rgba(255,255,255,.08);
+
+    backdrop-filter:blur(22px);
+
+    border:
+
+    1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+
+    0 20px 70px rgba(0,0,0,.25);
+
+    display:none;
+
+}
+
+#wishTitle{
+
+    font-size:34px;
+
+    margin-bottom:22px;
+
+}
+
+#wishMessage{
+
+    font-size:21px;
+
+    line-height:2;
+
+    color:#F4EBFF;
+
+}
+
+/*==================================================
+                BUTTONS
+==================================================*/
+
+button{
+
+    border:none;
+
+    outline:none;
+
+    margin-top:40px;
+
+    padding:16px 42px;
+
+    border-radius:999px;
+
+    background:
+
+    linear-gradient(
+
+    135deg,
+
+    #E7C9FF,
+
+    #B278FF
+
+    );
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:
+
+    0 15px 40px rgba(170,120,255,.35);
+
+}
+
+button:hover{
+
+    transform:
+
+    translateY(-5px);
+
+    box-shadow:
+
+    0 20px 55px rgba(170,120,255,.6);
+
+}
+
+#continueBtn{
+
+    display:none;
+
+    margin-top:55px;
+
+}
+/*=========================================
+        MAGIC SPARKLES
+=========================================*/
+
+.magic{
+
+position:fixed;
+
+width:8px;
+
+height:8px;
+
+border-radius:50%;
+
+background:white;
+
+box-shadow:
+
+0 0 15px #ffffff,
+
+0 0 30px #D6A6FF;
+
+pointer-events:none;
+
+animation:magicBurst 2.2s forwards;
+
+z-index:999;
+
+}
+
+@keyframes magicBurst{
+
+0%{
+
+opacity:1;
+
+transform:
+
+translateY(0)
+
+scale(.2);
+
+}
+
+100%{
+
+opacity:0;
+
+transform:
+
+translateY(-140px)
+
+translateX(calc(-50px + 100px * var(--rand, 1)))
+
+scale(2);
+
+}
+
+}

@@ -1,0 +1,863 @@
+/*=========================================
+        PAGE 4 - BIRTHDAY ADVENTURE
+=========================================*/
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    overflow-y:auto;
+
+    background:
+    linear-gradient(
+    135deg,
+     #4b164f,
+    #2b1544,
+    #4c2d73);
+
+    color:#fff;
+
+    position:relative;
+
+}
+
+/*=========================================
+            SCROLLBAR
+=========================================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#24143a;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#bf90ff;
+
+    border-radius:30px;
+
+}
+
+/*=========================================
+            BACKGROUND
+=========================================*/
+
+#stars,
+#particles,
+#petals{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+}
+
+#stars{
+
+    z-index:-3;
+
+}
+
+#particles{
+
+    z-index:-2;
+
+}
+
+#petals{
+
+    z-index:-1;
+
+}
+
+/*=========================================
+            FADE SCREEN
+=========================================*/
+
+#fade{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#12051b;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.8s;
+
+    z-index:999;
+
+}
+
+#fade.active{
+
+    opacity:1;
+
+}
+
+/*=========================================
+            MAIN CONTAINER
+=========================================*/
+
+.container{
+
+    width:min(1100px,92%);
+
+    margin:auto;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:60px 0;
+
+}
+
+/*=========================================
+            GAME CARD
+=========================================*/
+
+.game-card{
+
+    width:100%;
+
+    max-width:850px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(22px);
+
+    -webkit-backdrop-filter:blur(22px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:35px;
+
+    padding:55px 45px;
+
+    text-align:center;
+
+    box-shadow:
+    0 25px 60px rgba(0,0,0,.35);
+
+}
+
+.game-card h3{
+
+    color:#f0d8ff;
+
+    font-size:22px;
+
+    font-weight:500;
+
+    letter-spacing:1px;
+
+}
+
+.level{
+
+    display:inline-block;
+
+    margin-top:18px;
+
+    padding:8px 22px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.12);
+
+    color:#ffffff;
+
+    font-size:15px;
+
+}
+
+.game-card h1{
+
+    margin-top:25px;
+
+    font-size:46px;
+
+    color:#fff;
+
+}
+
+#description{
+
+    margin-top:20px;
+
+    color:#ece2ff;
+
+    font-size:18px;
+
+    line-height:1.8;
+
+    max-width:600px;
+
+    margin-inline:auto;
+
+}
+/*=========================================
+            GAME BUTTONS
+=========================================*/
+
+.game-options{
+
+    margin-top:40px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:25px;
+
+    flex-wrap:wrap;
+
+}
+
+
+.game-btn{
+
+    width:220px;
+
+    padding:18px 25px;
+
+    border:none;
+
+    border-radius:25px;
+
+    cursor:pointer;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    color:white;
+
+    background:
+    linear-gradient(
+    135deg,
+    #c084fc,
+    #8b5cf6);
+
+    box-shadow:
+    0 10px 30px rgba(192,132,252,.35);
+
+    transition:.4s;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+.game-btn:hover{
+
+    transform:translateY(-8px) scale(1.05);
+
+    box-shadow:
+    0 20px 45px rgba(192,132,252,.55);
+
+}
+
+
+.game-btn::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,.4),
+    transparent);
+
+    transform:translateX(-100%);
+
+    transition:.6s;
+
+}
+
+
+.game-btn:hover::before{
+
+    transform:translateX(100%);
+
+}
+
+
+/*=========================================
+            QUEST BOX
+=========================================*/
+
+
+.quest-box{
+
+    margin-top:45px;
+
+    padding:30px;
+
+    border-radius:30px;
+
+    background:
+    rgba(255,255,255,.07);
+
+    border:
+    1px solid rgba(255,255,255,.15);
+
+    display:none;
+
+    animation:
+    fadeUp .8s ease;
+
+}
+
+
+.quest-box h2{
+
+    color:#ffd6ff;
+
+    margin-bottom:15px;
+
+}
+
+
+.quest-box p{
+
+    color:#eee3ff;
+
+    font-size:17px;
+
+    line-height:1.7;
+
+}
+
+
+
+/*=========================================
+            HEART COUNTER
+=========================================*/
+
+
+.heart-counter{
+
+    margin-top:30px;
+
+    font-size:22px;
+
+    color:#ffb7ef;
+
+}
+
+
+.heart{
+
+    display:inline-block;
+
+    animation:
+    heartbeat 1.2s infinite;
+
+}
+
+
+
+/*=========================================
+            PROGRESS BAR
+=========================================*/
+
+
+.progress-container{
+
+    width:100%;
+
+    height:15px;
+
+    margin-top:35px;
+
+    background:
+    rgba(255,255,255,.15);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+
+.progress-bar{
+
+    width:0%;
+
+    height:100%;
+
+    background:
+    linear-gradient(
+    90deg,
+    #ff9de2,
+    #c084fc);
+
+    border-radius:20px;
+
+    transition:1s;
+
+}
+
+
+
+/*=========================================
+            REWARD BOX
+=========================================*/
+
+
+.reward{
+
+    display:none;
+
+    margin-top:40px;
+
+    padding:35px;
+
+    border-radius:35px;
+
+    background:
+    rgba(255,255,255,.1);
+
+    backdrop-filter:blur(20px);
+
+    animation:
+    pop .8s ease;
+
+}
+
+
+.reward h1{
+
+    color:#ffe4ff;
+
+    font-size:35px;
+
+}
+
+
+.reward img{
+
+    width:220px;
+
+    margin-top:25px;
+
+    border-radius:25px;
+
+}
+
+
+
+/*=========================================
+            ANIMATIONS
+=========================================*/
+
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+@keyframes heartbeat{
+
+    0%,100%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.3);
+
+    }
+
+}
+
+
+
+@keyframes pop{
+
+    0%{
+
+        opacity:0;
+
+        transform:scale(.5);
+
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+/*==============================
+        MEMORY GRID
+==============================*/
+
+.memory-grid{
+
+display:grid;
+
+grid-template-columns:repeat(3,140px);
+
+gap:20px;
+
+justify-content:center;
+
+margin-top:30px;
+
+}
+
+.memory-card{
+
+height:150px;
+
+background:linear-gradient(135deg,#b36cff,#7c4dff);
+
+border-radius:20px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:45px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.4s;
+
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+
+user-select:none;
+
+}
+
+.memory-card:hover{
+
+transform:translateY(-10px) scale(1.05);
+
+}
+
+.memory-card.correct{
+
+background:#ffb6e6;
+
+color:#5c005c;
+
+}
+
+.memory-card.wrong{
+
+background:#555;
+
+}
+.memory-card{
+
+width:140px;
+
+height:180px;
+
+perspective:1000px;
+
+background:none;
+
+box-shadow:none;
+
+}
+
+
+.memory-inner{
+
+position:relative;
+
+width:100%;
+
+height:100%;
+
+transition:.8s;
+
+transform-style:preserve-3d;
+
+}
+
+
+.memory-card.flip .memory-inner{
+
+transform:rotateY(180deg);
+
+}
+
+
+.memory-front,
+.memory-back{
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+border-radius:20px;
+
+backface-visibility:hidden;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+overflow:hidden;
+
+}
+
+
+.memory-front{
+
+background:linear-gradient(135deg,#b36cff,#7c4dff);
+
+font-size:45px;
+
+font-weight:bold;
+
+}
+
+
+.memory-back{
+
+background:white;
+
+transform:rotateY(180deg);
+
+}
+
+
+.memory-back img{
+
+width:100%;
+
+height:100%;
+
+object-fit:cover;
+
+}
+/*==============================
+        ENVELOPE GAME
+==============================*/
+
+.envelope-grid{
+
+display:flex;
+
+justify-content:center;
+
+gap:35px;
+
+margin-top:30px;
+
+flex-wrap:wrap;
+
+}
+
+.envelope{
+
+width:120px;
+
+height:120px;
+
+background:linear-gradient(135deg,#ffd6ec,#ff9fd2);
+
+border-radius:20px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:55px;
+
+cursor:pointer;
+
+transition:.4s;
+
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+
+user-select:none;
+
+}
+
+.envelope:hover{
+
+transform:translateY(-10px) scale(1.08);
+
+}
+
+.envelope.correct{
+
+background:#fff;
+
+}
+
+.envelope.wrong{
+
+background:#777;
+
+}
+/*==============================
+        LOVE GARDEN
+==============================*/
+
+.rose-grid{
+
+display:grid;
+
+grid-template-columns:repeat(3,120px);
+
+gap:25px;
+
+justify-content:center;
+
+margin-top:30px;
+
+}
+
+.rose{
+
+width:120px;
+
+height:120px;
+
+background:linear-gradient(135deg,#ffb6d9,#ffcce5);
+
+border-radius:20px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:55px;
+
+cursor:pointer;
+
+transition:.35s;
+
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+
+user-select:none;
+
+}
+
+.rose:hover{
+
+transform:translateY(-8px) scale(1.08);
+
+}
+
+.rose.correct{
+
+background:#fff3c4;
+
+animation:bloom .8s ease;
+
+}
+
+.rose.wrong{
+
+background:#888;
+
+}
+
+@keyframes bloom{
+
+0%{
+
+transform:scale(.5);
+
+}
+
+50%{
+
+transform:scale(1.2);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}

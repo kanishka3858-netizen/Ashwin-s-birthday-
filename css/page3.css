@@ -1,0 +1,581 @@
+/*=========================================
+        PAGE 3 - OUR MEMORIES
+=========================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    linear-gradient(
+    135deg,
+    #4b164f,
+    #2b1746,
+    #4a2d73);
+
+    color:#ffffff;
+
+    overflow-x:hidden;
+    overflow-y:auto;
+
+    min-height:100vh;
+
+    position:relative;
+
+}
+
+/*=========================================
+            SCROLLBAR
+=========================================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#221236;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#b786ff;
+
+    border-radius:20px;
+
+}
+
+/*=========================================
+            BACKGROUND
+=========================================*/
+
+#stars,
+#particles,
+#petals{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+}
+
+#stars{
+
+    z-index:-3;
+
+}
+
+#particles{
+
+    z-index:-2;
+
+}
+
+#petals{
+
+    z-index:-1;
+
+}
+
+/*=========================================
+            CONTAINER
+=========================================*/
+
+.container{
+
+    width:min(1200px,92%);
+
+    margin:auto;
+
+    padding:70px 0 100px;
+
+}
+
+/*=========================================
+            HEADING
+=========================================*/
+
+.heading{
+
+    text-align:center;
+
+    margin-bottom:70px;
+
+}
+
+.heading h1{
+
+    font-size:52px;
+
+    color:#f3ddff;
+
+    text-shadow:
+    0 0 15px rgba(215,170,255,.6);
+
+}
+
+.heading p{
+
+    margin-top:18px;
+
+    font-size:20px;
+
+    color:#ece1ff;
+
+    line-height:1.9;
+
+    max-width:750px;
+
+    margin-inline:auto;
+
+}
+
+/*=========================================
+            GALLERY
+=========================================*/
+
+.gallery{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(300px,1fr));
+
+    gap:35px;
+
+}
+/*=========================================
+            MEMORY CARD
+=========================================*/
+
+.memory-card{
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:28px;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+    transition:
+    transform .45s ease,
+    box-shadow .45s ease,
+    border .45s ease;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.25);
+
+    opacity:0;
+
+    transform:translateY(60px);
+
+    animation:cardFade .8s forwards;
+
+}
+
+.memory-card:nth-child(1){animation-delay:.2s;}
+.memory-card:nth-child(2){animation-delay:.4s;}
+.memory-card:nth-child(3){animation-delay:.6s;}
+.memory-card:nth-child(4){animation-delay:.8s;}
+.memory-card:nth-child(5){animation-delay:1s;}
+.memory-card:nth-child(6){animation-delay:1.2s;}
+.memory-card:nth-child(7){animation-delay:1.4s;}
+.memory-card:nth-child(8){animation-delay:1.6s;}
+
+.memory-card:hover{
+
+    transform:translateY(-12px) scale(1.03);
+
+    border:1px solid rgba(216,170,255,.6);
+
+    box-shadow:
+    0 25px 55px rgba(175,110,255,.45);
+
+}
+
+.memory-card img{
+
+    width:100%;
+
+    height:auto;
+
+    display:block;
+
+    object-fit:contain;
+
+    border-radius:18px 18px 0 0;
+
+    transition:.5s;
+
+}
+
+.memory-card:hover img{
+
+    transform:scale(1.05);
+
+}
+
+.memory-card span{
+
+    display:block;
+
+    padding:18px 22px;
+
+    text-align:center;
+
+    font-size:16px;
+
+    color:#f2e8ff;
+
+    line-height:1.8;
+
+}
+
+/*=========================================
+            BUTTON
+=========================================*/
+
+.button-area{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin-top:70px;
+
+}
+
+#continueBtn{
+
+    padding:18px 45px;
+
+    border:none;
+
+    border-radius:60px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:white;
+
+    background:linear-gradient(
+    135deg,
+    #9f67ff,
+    #d8b4ff);
+
+    box-shadow:
+    0 15px 40px rgba(155,92,255,.45);
+
+    transition:.4s;
+
+}
+
+#continueBtn:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 25px 55px rgba(170,110,255,.55);
+
+}
+/*=========================================
+            POPUP
+=========================================*/
+
+.popup{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(10,5,20,.88);
+
+    backdrop-filter:blur(12px);
+
+    -webkit-backdrop-filter:blur(12px);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:30px;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.45s;
+
+    z-index:999;
+
+}
+
+.popup.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+#popupImage{
+
+    width:min(90%,700px);
+
+    max-height:75vh;
+
+    border-radius:24px;
+
+    object-fit:contain;
+
+    box-shadow:
+    0 0 45px rgba(190,140,255,.45);
+
+}
+
+#popupCaption{
+
+    margin-top:25px;
+
+    font-size:22px;
+
+    text-align:center;
+
+    color:#f3e8ff;
+
+    max-width:750px;
+
+    line-height:1.8;
+
+}
+
+#closePopup{
+
+    position:absolute;
+
+    top:25px;
+
+    right:35px;
+
+    font-size:55px;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+#closePopup:hover{
+
+    transform:rotate(90deg);
+
+    color:#dcb9ff;
+
+}
+
+/*=========================================
+            FADE SCREEN
+=========================================*/
+
+#fade{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#13051d;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.8s;
+
+    z-index:1000;
+
+}
+
+#fade.active{
+
+    opacity:1;
+
+}
+
+/*=========================================
+            ANIMATIONS
+=========================================*/
+
+@keyframes cardFade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(60px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes twinkle{
+
+    0%,100%{
+
+        opacity:.25;
+
+    }
+
+    50%{
+
+        opacity:1;
+
+    }
+
+}
+
+@keyframes particle{
+
+    from{
+
+        transform:
+        translateY(0)
+        scale(.6);
+
+    }
+
+    to{
+
+        transform:
+        translateY(-120vh)
+        scale(1.2);
+
+    }
+
+}
+
+/*=========================================
+            RESPONSIVE
+=========================================*/
+
+@media(max-width:900px){
+
+    .heading h1{
+
+        font-size:42px;
+
+    }
+
+    .gallery{
+
+        grid-template-columns:1fr 1fr;
+
+    }
+
+}
+
+@media(max-width:700px){
+
+    .gallery{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .heading h1{
+
+        font-size:34px;
+
+    }
+
+    .heading p{
+
+        font-size:17px;
+
+    }
+
+    .memory-card img{
+
+        height:280px;
+
+    }
+
+    #popupCaption{
+
+        font-size:18px;
+
+    }
+
+    #continueBtn{
+
+        width:100%;
+
+    }
+
+}
+
+@media(max-width:450px){
+
+    .container{
+
+        width:94%;
+
+    }
+
+    .heading{
+
+        margin-bottom:45px;
+
+    }
+
+    .heading h1{
+
+        font-size:30px;
+
+    }
+
+    .memory-card{
+
+        border-radius:20px;
+
+    }
+
+}

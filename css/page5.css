@@ -1,0 +1,805 @@
+/*=========================================
+        PAGE 5 - DICE OF MEMORIES
+=========================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    background:
+    radial-gradient(circle at top, #4b164f,#251438 45%,#12081c 100%);
+
+    color:#fff;
+
+    position:relative;
+
+}
+
+/*=========================================
+            STARS
+=========================================*/
+
+#stars{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:-5;
+
+}
+
+.star{
+
+    position:absolute;
+
+    width:3px;
+
+    height:3px;
+
+    background:white;
+
+    border-radius:50%;
+
+    animation:twinkle 3s infinite;
+
+}
+
+@keyframes twinkle{
+
+0%,100%{
+
+opacity:.2;
+transform:scale(.6);
+
+}
+
+50%{
+
+opacity:1;
+transform:scale(1.6);
+
+}
+
+}
+
+/*=========================================
+            OVERLAY
+=========================================*/
+
+.overlay{
+
+position:fixed;
+
+inset:0;
+
+background:
+
+radial-gradient(circle,
+
+transparent,
+
+rgba(0,0,0,.45));
+
+pointer-events:none;
+
+z-index:-4;
+
+}
+
+/*=========================================
+            MAIN
+=========================================*/
+
+.container{
+
+width:100%;
+
+display:flex;
+
+justify-content:center;
+
+padding:80px 20px;
+
+}
+
+.glass-card{
+
+width:1000px;
+
+max-width:95%;
+
+padding:65px;
+
+border-radius:35px;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(20px);
+
+-webkit-backdrop-filter:blur(20px);
+
+border:1px solid rgba(255,255,255,.12);
+
+box-shadow:
+
+0 25px 70px rgba(0,0,0,.4);
+
+text-align:center;
+
+}
+
+/*=========================================
+            TEXT
+=========================================*/
+
+.chapter-text{
+
+color:#d6bbff;
+
+font-size:14px;
+
+letter-spacing:4px;
+
+margin-bottom:20px;
+
+}
+
+h1{
+
+font-size:58px;
+
+font-weight:700;
+
+margin-bottom:25px;
+
+}
+
+.intro{
+
+width:80%;
+
+margin:auto;
+
+line-height:2;
+
+font-size:18px;
+
+color:#ece5ff;
+
+}
+
+/*=========================================
+            DICE
+=========================================*/
+
+.dice-wrapper{
+
+margin:60px 0;
+
+}
+
+#dice{
+
+width:180px;
+
+margin:auto;
+
+animation:floatDice 4s ease-in-out infinite;
+
+cursor:pointer;
+
+}
+
+#dice img{
+
+width:100%;
+
+display:block;
+
+filter:
+
+drop-shadow(0 0 35px rgba(255,255,255,.45));
+
+}
+
+@keyframes floatDice{
+
+0%,100%{
+
+transform:
+
+translateY(0)
+
+rotate(-8deg);
+
+}
+
+50%{
+
+transform:
+
+translateY(-18px)
+
+rotate(8deg);
+
+}
+
+}
+
+.roll{
+
+animation:rollDice 1.3s ease;
+
+}
+
+@keyframes rollDice{
+
+0%{
+
+transform:
+
+rotate(0deg)
+
+scale(1);
+
+}
+
+25%{
+
+transform:
+
+rotate(180deg)
+
+scale(1.15);
+
+}
+
+50%{
+
+transform:
+
+rotate(360deg)
+
+scale(.9);
+
+}
+
+75%{
+
+transform:
+
+rotate(540deg)
+
+scale(1.15);
+
+}
+
+100%{
+
+transform:
+
+rotate(720deg)
+
+scale(1);
+
+}
+
+}
+
+/*=========================================
+            BUTTON
+=========================================*/
+
+#rollButton{
+
+padding:18px 55px;
+
+border:none;
+
+border-radius:50px;
+
+background:
+
+linear-gradient(
+
+135deg,
+
+#b86fff,
+
+#7b54ff);
+
+color:white;
+
+font-size:18px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.35s;
+
+box-shadow:
+
+0 15px 35px
+
+rgba(123,84,255,.4);
+
+}
+
+#rollButton:hover{
+
+transform:translateY(-5px);
+
+box-shadow:
+
+0 22px 50px
+
+rgba(123,84,255,.6);
+
+}
+
+/*=========================================
+            PROGRESS
+=========================================*/
+
+.progress{
+
+margin-top:40px;
+
+display:flex;
+
+justify-content:center;
+
+gap:15px;
+
+}
+
+.dot{
+
+width:14px;
+
+height:14px;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.2);
+
+transition:.4s;
+
+}
+
+.dot.active{
+
+background:#d69cff;
+
+box-shadow:
+
+0 0 20px #d69cff;
+
+}
+
+/*=========================================
+        STORY CONTAINER
+=========================================*/
+
+#storyContainer{
+
+margin-top:70px;
+
+display:flex;
+
+flex-direction:column;
+
+gap:45px;
+
+align-items:center;
+
+width:100%;
+
+}
+
+/*=========================================
+            MEMORY CARD
+=========================================*/
+
+.memory-card{
+
+    position:relative;
+
+    width:100%;
+
+    max-width:850px;
+
+    padding:45px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.35);
+
+    overflow:hidden;
+
+    opacity:0;
+
+    transform:translateY(80px);
+
+    transition:
+    .8s ease;
+
+}
+
+.memory-card.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+/*=========================================
+        LEFT & RIGHT CARDS
+=========================================*/
+
+.memory-card.left{
+
+    align-self:flex-start;
+
+}
+
+.memory-card.right{
+
+    align-self:flex-end;
+
+}
+
+/*=========================================
+        GLOW
+=========================================*/
+
+.memory-card::before{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+background:
+
+linear-gradient(
+135deg,
+
+rgba(255,255,255,.08),
+
+transparent,
+
+rgba(180,120,255,.08));
+
+pointer-events:none;
+
+}
+
+/*=========================================
+        CHAPTER
+=========================================*/
+
+.memory-number{
+
+font-size:13px;
+
+letter-spacing:4px;
+
+color:#d9b6ff;
+
+margin-bottom:15px;
+
+text-transform:uppercase;
+
+}
+
+.memory-title{
+
+font-size:34px;
+
+font-weight:700;
+
+margin-bottom:20px;
+
+}
+
+.memory-message{
+
+font-size:18px;
+
+line-height:2;
+
+color:#ece7ff;
+
+white-space:pre-wrap;
+
+min-height:80px;
+
+}
+
+/*=========================================
+        TYPE CURSOR
+=========================================*/
+
+.cursor{
+
+display:inline-block;
+
+width:2px;
+
+height:24px;
+
+background:white;
+
+margin-left:5px;
+
+animation:blink .8s infinite;
+
+}
+
+@keyframes blink{
+
+0%,50%{
+
+opacity:1;
+
+}
+
+51%,100%{
+
+opacity:0;
+
+}
+
+}
+
+/*=========================================
+        SHIMMER
+=========================================*/
+
+.memory-card::after{
+
+content:"";
+
+position:absolute;
+
+top:-100%;
+
+left:-40%;
+
+width:35%;
+
+height:300%;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.15),
+
+transparent);
+
+transform:rotate(25deg);
+
+animation:shine 5s linear infinite;
+
+}
+
+@keyframes shine{
+
+0%{
+
+left:-50%;
+
+}
+
+100%{
+
+left:140%;
+
+}
+
+}
+
+/*=========================================
+        CONTINUE BUTTON
+=========================================*/
+
+#continueButton{
+
+display:none;
+
+margin:70px auto 20px;
+
+padding:20px 60px;
+
+border:none;
+
+border-radius:50px;
+
+cursor:pointer;
+
+font-size:18px;
+
+font-weight:600;
+
+color:white;
+
+background:
+
+linear-gradient(
+
+135deg,
+
+#ff77cf,
+
+#8b5cff);
+
+box-shadow:
+
+0 18px 40px
+
+rgba(139,92,255,.45);
+
+transition:.35s;
+
+}
+
+#continueButton:hover{
+
+transform:translateY(-5px);
+
+box-shadow:
+
+0 22px 55px
+
+rgba(139,92,255,.6);
+
+}
+
+/*=========================================
+        SCROLLBAR
+=========================================*/
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#1a1029;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#b980ff;
+
+border-radius:20px;
+
+}
+
+/*=========================================
+        RESPONSIVE
+=========================================*/
+
+@media(max-width:900px){
+
+.glass-card{
+
+padding:45px 25px;
+
+}
+
+h1{
+
+font-size:42px;
+
+}
+
+.intro{
+
+width:100%;
+
+font-size:17px;
+
+}
+
+#dice{
+
+width:140px;
+
+}
+
+.memory-card{
+
+padding:30px;
+
+}
+
+.memory-card.left,
+
+.memory-card.right{
+
+align-self:center;
+
+}
+
+.memory-title{
+
+font-size:28px;
+
+}
+
+.memory-message{
+
+font-size:16px;
+
+}
+
+}
+
+@media(max-width:500px){
+
+#rollButton{
+
+width:100%;
+
+}
+
+#continueButton{
+
+width:100%;
+
+}
+
+.progress{
+
+gap:10px;
+
+}
+
+.dot{
+
+width:12px;
+
+height:12px;
+
+}
+
+}

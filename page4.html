@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Birthday Adventure</title>
+
+<link rel="stylesheet" href="css/page4.css">
+
+</head>
+
+<body>
+
+
+<!-- BACKGROUND EFFECT LAYERS -->
+
+<div id="stars"></div>
+<div id="particles"></div>
+<div id="petals"></div>
+
+
+<!-- FADE TRANSITION -->
+
+<div id="fade"></div>
+
+
+
+<div class="container">
+
+
+<div class="game-card">
+
+
+<h3>
+✨ A Special Mission Begins ✨
+</h3>
+
+
+<div class="level">
+
+LEVEL 1 • MEMORY QUEST
+
+</div>
+
+
+
+<h1>
+Birthday Adventure
+</h1>
+
+
+
+<p id="description">
+
+Welcome to Ashwin's birthday adventure.
+Complete special quests, collect hearts,
+and unlock a hidden surprise made with love.
+
+</p>
+
+
+
+<!-- GAME BUTTONS -->
+
+
+<div class="game-options">
+
+
+<button class="game-btn" onclick="startQuest(1)">
+
+📸 Memory Hunt
+
+</button>
+
+
+
+<button class="game-btn" onclick="startQuest(2)">
+
+💌 Secret Message
+
+</button>
+
+
+
+<button class="game-btn" onclick="startQuest(3)">
+
+🌹 Love Garden
+
+</button>
+
+
+</div>
+
+
+
+
+<!-- MEMORY HUNT -->
+
+<div class="quest-box" id="quest1">
+
+<h2>📸 Memory Hunt</h2>
+
+<p>
+One card hides a special memory.
+Can you find it?
+</p>
+
+<div class="memory-grid">
+
+<div class="memory-card" onclick="checkMemory(this,false)">
+
+    <div class="memory-inner">
+
+        <div class="memory-front">
+            ?
+        </div>
+
+        <div class="memory-back">
+            😂
+        </div>
+
+    </div>
+
+</div>
+
+<div class="memory-card" onclick="checkMemory(this,false)">
+
+    <div class="memory-inner">
+
+        <div class="memory-front">
+            ?
+        </div>
+
+        <div class="memory-back">
+            😂
+        </div>
+
+    </div>
+
+</div>
+
+<div class="memory-card" onclick="checkMemory(this,true)">
+
+<div class="memory-inner">
+
+<div class="memory-front">
+?
+</div>
+
+<div class="memory-back">
+
+<img src="images/memory3.jpg">
+
+</div>
+
+</div>
+
+</div>
+
+<div class="memory-card" onclick="checkMemory(this,false)">
+
+    <div class="memory-inner">
+
+        <div class="memory-front">
+            ?
+        </div>
+
+        <div class="memory-back">
+            😂
+        </div>
+
+    </div>
+
+</div>
+
+<div class="memory-card" onclick="checkMemory(this,false)">
+
+    <div class="memory-inner">
+
+        <div class="memory-front">
+            ?
+        </div>
+
+        <div class="memory-back">
+            😂
+        </div>
+
+    </div>
+
+</div>
+
+<div class="memory-card" onclick="checkMemory(this,false)">
+
+    <div class="memory-inner">
+
+        <div class="memory-front">
+            ?
+        </div>
+
+        <div class="memory-back">
+            😂
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- QUEST 2 -->
+
+<div class="quest-box" id="quest2">
+
+    <h2>💌 Secret Envelope</h2>
+
+    <p>
+        Three envelopes are in front of you.
+        Only one contains a secret birthday message.
+    </p>
+
+    <div class="envelope-grid">
+
+        <div class="envelope" onclick="checkEnvelope(this,false)">
+            ✉️
+        </div>
+
+        <div class="envelope" onclick="checkEnvelope(this,true)">
+            ✉️
+        </div>
+
+        <div class="envelope" onclick="checkEnvelope(this,false)">
+            ✉️
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+<!-- QUEST 3 -->
+
+<div class="quest-box" id="quest3">
+
+    <h2>🌹 Love Garden</h2>
+
+    <p>
+        One magical rose is waiting for you.
+        Find it to unlock the final treasure.
+    </p>
+
+    <div class="rose-grid">
+
+        <div class="rose" onclick="checkRose(this,false)">🌹</div>
+
+        <div class="rose" onclick="checkRose(this,false)">🌹</div>
+
+        <div class="rose" onclick="checkRose(this,true)">🌹</div>
+
+        <div class="rose" onclick="checkRose(this,false)">🌹</div>
+
+        <div class="rose" onclick="checkRose(this,false)">🌹</div>
+
+        <div class="rose" onclick="checkRose(this,false)">🌹</div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+<!-- HEART COUNTER -->
+
+
+<div class="heart-counter">
+
+Collected Hearts:
+
+<span id="heartCount">
+
+0
+
+</span>
+
+<span class="heart">
+
+❤️
+
+</span>
+
+</div>
+
+
+
+
+
+
+<!-- PROGRESS -->
+
+
+<div class="progress-container">
+
+<div class="progress-bar" id="progress">
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+<!-- FINAL REWARD -->
+
+
+<div class="reward" id="reward">
+
+
+<h1>
+
+🎁 Surprise Unlocked
+
+</h1>
+
+
+<p>
+
+You completed Ashwin's birthday adventure.
+
+A special surprise is waiting...
+
+</p>
+
+
+<button class="game-btn" onclick="nextPage()">
+
+Open Treasure ✨
+
+</button>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+<script src="js/page4.js"></script>
+
+
+</body>
+</html>
